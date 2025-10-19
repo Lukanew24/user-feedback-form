@@ -7,9 +7,9 @@ function updateCount() {
 }
 
 comments.addEventListener('input', updateCount);
-
 updateCount();
 
+// Tooltips
 const fields = document.querySelectorAll('#name, #email, #comments');
 const tips = new Map([
   [document.getElementById('name'), 'Enter your full name.'],
@@ -17,7 +17,7 @@ const tips = new Map([
   [document.getElementById('comments'), 'Max 300 characters.']
 ]);
 
-// Tooltips
+
 const tooltip = document.createElement('div');
 tooltip.style.position = 'fixed';
 tooltip.style.padding = '6px 10px';
@@ -48,10 +48,11 @@ fields.forEach(field => {
   });
 });
 
-// Validation
+// Validation + Rendering
 const form = document.getElementById('feedback-form');
 const nameInput = document.getElementById('name');
 const emailInput = document.getElementById('email');
+const display = document.getElementById('feedback-display');
 
 function emailValid(v) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
@@ -72,6 +73,12 @@ function setError(field, msg) {
 
 function clearErrors() {
   form.querySelectorAll('.error-inline').forEach(e => (e.textContent = ''));
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, ch => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'
+  }[ch]));
 }
 
 form.addEventListener('submit', e => {
@@ -99,4 +106,22 @@ form.addEventListener('submit', e => {
   }
 
   if (!ok) return;
+
+  const card = document.createElement('article');
+  card.style.background = '#0b1220';
+  card.style.border = '1px solid #1f2937';
+  card.style.borderRadius = '12px';
+  card.style.padding = '14px';
+  card.style.color = '#e5e7eb';
+  card.innerHTML = `
+    <div style="color:#94a3b8; font-size:.9rem; margin-bottom:8px;">
+      <strong>${escapeHtml(nameInput.value)}</strong> • <em>${escapeHtml(emailInput.value)}</em>
+    </div>
+    <p style="margin:0;">${escapeHtml(comments.value).replace(/\n/g, '<br>')}</p>
+  `;
+  display.prepend(card);
+
+  form.reset();
+  updateCount();
+  tooltip.style.opacity = '0';
 });
