@@ -1,58 +1,14 @@
-// Character Count
+const form = document.getElementById('feedback-form');
+const display = document.getElementById('feedback-display');
 const comments = document.getElementById('comments');
 const charCount = document.getElementById('char-count');
+const nameInput = document.getElementById('name');
+const emailInput = document.getElementById('email');
 
 function updateCount() {
   charCount.textContent = `${comments.value.length} / ${comments.maxLength}`;
 }
-
-comments.addEventListener('input', updateCount);
 updateCount();
-
-// Tooltips
-const fields = document.querySelectorAll('#name, #email, #comments');
-const tips = new Map([
-  [document.getElementById('name'), 'Enter your full name.'],
-  [document.getElementById('email'), 'Use a valid email like randomperson@example.com.'],
-  [document.getElementById('comments'), 'Max 300 characters.']
-]);
-
-
-const tooltip = document.createElement('div');
-tooltip.style.position = 'fixed';
-tooltip.style.padding = '6px 10px';
-tooltip.style.borderRadius = '6px';
-tooltip.style.background = '#111827';
-tooltip.style.color = '#e5e7eb';
-tooltip.style.fontSize = '0.85rem';
-tooltip.style.opacity = '0';
-tooltip.style.transition = 'opacity .15s';
-tooltip.style.pointerEvents = 'none';
-document.body.appendChild(tooltip);
-
-fields.forEach(field => {
-  field.addEventListener('mouseover', e => {
-    const text = tips.get(field);
-    if (!text) return;
-    tooltip.textContent = text;
-    tooltip.style.left = `${e.clientX}px`;
-    tooltip.style.top = `${e.clientY - 20}px`;
-    tooltip.style.opacity = '1';
-  });
-  field.addEventListener('mousemove', e => {
-    tooltip.style.left = `${e.clientX}px`;
-    tooltip.style.top = `${e.clientY - 20}px`;
-  });
-  field.addEventListener('mouseout', () => {
-    tooltip.style.opacity = '0';
-  });
-});
-
-// Validation + Rendering
-const form = document.getElementById('feedback-form');
-const nameInput = document.getElementById('name');
-const emailInput = document.getElementById('email');
-const display = document.getElementById('feedback-display');
 
 function emailValid(v) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
@@ -81,7 +37,65 @@ function escapeHtml(s) {
   }[ch]));
 }
 
-form.addEventListener('submit', e => {
+function getTip(el) {
+  if (el === nameInput) return 'Enter your full name.';
+  if (el === emailInput) return 'Use a valid email like randomperson@example.com.';
+  if (el === comments) return 'Max 300 characters.';
+  return '';
+}
+
+const tooltip = document.createElement('div');
+tooltip.style.position = 'fixed';
+tooltip.style.padding = '6px 10px';
+tooltip.style.borderRadius = '6px';
+tooltip.style.background = '#111827';
+tooltip.style.color = '#e5e7eb';
+tooltip.style.fontSize = '0.85rem';
+tooltip.style.opacity = '0';
+tooltip.style.transition = 'opacity .12s, transform .12s';
+tooltip.style.pointerEvents = 'none';
+tooltip.style.transform = 'translate(-50%, -16px)';
+document.body.appendChild(tooltip);
+
+function showTip(text, x, y) {
+  if (!text) return;
+  tooltip.textContent = text;
+  tooltip.style.left = `${x}px`;
+  tooltip.style.top = `${y - 16}px`;
+  tooltip.style.opacity = '1';
+  tooltip.style.transform = 'translate(-50%, -18px)';
+}
+function hideTip() {
+  tooltip.style.opacity = '0';
+  tooltip.style.transform = 'translate(-50%, -16px)';
+}
+
+form.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t === comments) updateCount();
+});
+
+form.addEventListener('mouseover', (e) => {
+  const t = e.target;
+  if (!(t instanceof HTMLElement)) return;
+  if (t === nameInput || t === emailInput || t === comments) {
+    showTip(getTip(t), e.clientX, e.clientY);
+  }
+});
+
+form.addEventListener('mousemove', (e) => {
+  if (tooltip.style.opacity === '1') {
+    tooltip.style.left = `${e.clientX}px`;
+    tooltip.style.top = `${e.clientY - 16}px`;
+  }
+});
+
+form.addEventListener('mouseout', (e) => {
+  const t = e.target;
+  if (t === nameInput || t === emailInput || t === comments) hideTip();
+});
+
+form.addEventListener('submit', (e) => {
   e.preventDefault();
   clearErrors();
 
@@ -123,5 +137,5 @@ form.addEventListener('submit', e => {
 
   form.reset();
   updateCount();
-  tooltip.style.opacity = '0';
+  hideTip();
 });
