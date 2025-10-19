@@ -1,11 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Feedback Form</title>
+  <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-    <script src="cp_1.js"></script>
+  <main>
+    <h1>User Feedback</h1>
+
+    <form id="feedback-form" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Enter your name here" required />
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="randomperson@example.com" required />
+      </div>
+
+      <div class="field">
+        <label for="comments">Comments</label>
+        <textarea id="comments" name="comments" rows="5" maxlength="300" placeholder="Give us your thoughts and opinions..." required></textarea>
+        <small id="char-count">0 / 300</small>
+      </div>
+
+      <button type="submit" id="submit-btn">Submit Feedback</button>
+    </form>
+
+    <section>
+      <h2>Feedback Stream</h2>
+      <div id="feedback-display"></div>
+    </section>
+  </main>
+
+  <script src="cp_1.js"></script>
 </body>
 </html>
