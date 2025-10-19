@@ -1,0 +1,140 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f4e1c1;        
+  color: #3a2c1a;                   
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 0;
+}
+
+main {
+  width: 90%;
+  max-width: 700px;
+  background-color: #fff7ea;        
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(58, 44, 26, 0.25);
+  padding: 32px;
+}
+
+h1, h2 {
+  color: #5c3d1e;                   
+  text-align: center;
+  margin-top: 0;
+}
+
+form {
+  margin-top: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #5c3d1e;
+}
+
+input,
+textarea {
+  background-color: #f8ebd8;        
+  color: #3a2c1a;
+  border: 1px solid #d4b483;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #b5854d;            
+  box-shadow: 0 0 0 3px rgba(181, 133, 77, 0.35);
+}
+
+#char-count {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: #8b6b3f;
+}
+
+button {
+  width: 100%;
+  background: linear-gradient(180deg, #b5854d, #8c6239);
+  color: #fff7ea;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.2s;
+}
+
+button:hover {
+  filter: brightness(1.05);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.error-inline {
+  color: #b91c1c;
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+/* Feedback Entries */
+#feedback-display {
+  margin-top: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+#feedback-display article {
+  background-color: #f8ebd8;
+  border: 1px solid #d4b483;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 6px 14px rgba(58, 44, 26, 0.25);
+}
+
+#feedback-display article strong {
+  color: #8c6239;
+}
+
+#feedback-display article em {
+  color: #a77a49;
+  font-style: normal;
+}
+
+/* Tooltip */
+.tooltip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  background: #5c3d1e;
+  color: #fff7ea;
+  border: 1px solid #8c6239;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: translate(-50%, -14px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  max-width: 280px;
+  filter: drop-shadow(0 8px 18px rgba(58, 44, 26, 0.3));
+}
