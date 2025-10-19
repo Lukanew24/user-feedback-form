@@ -1,15 +1,17 @@
+// Character Count
 const form = document.getElementById('feedback-form');
 const display = document.getElementById('feedback-display');
-const comments = document.getElementById('comments');
-const charCount = document.getElementById('char-count');
 const nameInput = document.getElementById('name');
 const emailInput = document.getElementById('email');
+const comments = document.getElementById('comments');
+const charCount = document.getElementById('char-count');
 
 function updateCount() {
   charCount.textContent = `${comments.value.length} / ${comments.maxLength}`;
 }
 updateCount();
 
+// Validation Helpers
 function emailValid(v) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 }
@@ -32,11 +34,10 @@ function clearErrors() {
 }
 
 function escapeHtml(s) {
-  return s.replace(/[&<>"']/g, ch => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'
-  }[ch]));
+  return s.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[ch]));
 }
 
+// Tooltips
 function getTip(el) {
   if (el === nameInput) return 'Enter your full name.';
   if (el === emailInput) return 'Use a valid email like randomperson@example.com.';
@@ -70,14 +71,13 @@ function hideTip() {
   tooltip.style.transform = 'translate(-50%, -16px)';
 }
 
+// Event Delegation for Form Fields
 form.addEventListener('input', (e) => {
-  const t = e.target;
-  if (t === comments) updateCount();
+  if (e.target === comments) updateCount();
 });
 
 form.addEventListener('mouseover', (e) => {
   const t = e.target;
-  if (!(t instanceof HTMLElement)) return;
   if (t === nameInput || t === emailInput || t === comments) {
     showTip(getTip(t), e.clientX, e.clientY);
   }
@@ -95,8 +95,10 @@ form.addEventListener('mouseout', (e) => {
   if (t === nameInput || t === emailInput || t === comments) hideTip();
 });
 
+// Form Submission & Validation & Feedback Rendering
 form.addEventListener('submit', (e) => {
   e.preventDefault();
+  e.stopPropagation();
   clearErrors();
 
   let ok = true;
@@ -105,7 +107,6 @@ form.addEventListener('submit', (e) => {
     setError(nameInput, 'Name is required.');
     ok = false;
   }
-
   if (!emailInput.value.trim()) {
     setError(emailInput, 'Email is required.');
     ok = false;
@@ -113,12 +114,10 @@ form.addEventListener('submit', (e) => {
     setError(emailInput, 'Enter a valid email.');
     ok = false;
   }
-
   if (!comments.value.trim()) {
     setError(comments, 'Please add a comment.');
     ok = false;
   }
-
   if (!ok) return;
 
   const card = document.createElement('article');
@@ -138,4 +137,16 @@ form.addEventListener('submit', (e) => {
   form.reset();
   updateCount();
   hideTip();
+});
+
+// Stop Propagation & Background Handler
+form.addEventListener('click', (e) => {
+  e.stopPropagation();
+});
+
+document.addEventListener('click', (e) => {
+  if (!form.contains(e.target)) {
+    clearErrors();
+    hideTip();
+  }
 });
